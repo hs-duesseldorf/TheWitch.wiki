@@ -172,10 +172,10 @@ Die korrekten Pfade zum aufrufen der HTML lauten:
 - **Manuelles Debug‑UI:**  
   `http://<IP>:<WITCH_AI_UI_PORT>/debug_ui_manual.html`
 
-### <IP>
+### [IP]
 Die benötigte IP‑Adresse des Systems kann unter Windows über den Befehl `ipconfig` im Terminal (CMD oder PowerShell) ausgelesen werden. Relevant ist die **IPv4‑Adresse** des aktiven Netzwerkadapters.
 
-### <WITCH_AI_UI_PORT>
+### [WITCH_AI_UI_PORT]
 Der verwendete Port wird in der `.env`‑Datei festgelegt und muss im Browser zusammen mit der IP‑Adresse angegeben werden.
 
 <br><br>
