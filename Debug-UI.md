@@ -85,6 +85,10 @@ flowchart LR
 
 Die Datei `debug_ui.html` bildet die clientseitige Oberfläche des Debug UI. Sie stellt die visuelle Darstellung des Systemablaufs bereit und verbindet die HTML‑Struktur mit den Live‑Datenströmen aus Kamera, Sensoren und State Machine.
 
+<p align="center">
+   <img width="1000" src="https://github.com/user-attachments/assets/3dabd46f-65ba-4b27-b67c-c6a5c039b3aa" />
+</p>
+
 ### Eingehende Informationen
 - **WebSocket‑Streams**
   - Kamerastream (JPEG‑Frames)
@@ -116,6 +120,10 @@ Die Datei `debug_ui.html` bildet die clientseitige Oberfläche des Debug UI. Sie
 ## 3.3 debug_ui_manual.html
 
 Die Datei `debug_ui_manual.html` stellt eine manuelle Debug‑Oberfläche bereit, mit der sich der Ablauf der State Machine gezielt simulieren lässt. Im Gegensatz zum regulären Debug UI, das Live‑Daten aus Sensoren und der Unreal‑Engine anzeigt, ermöglicht dieses Interface das aktive Auslösen von Ereignissen ohne echte Hardware oder erkannte Eingaben. Dadurch können Szenenübergänge, Fehlerfälle und Sonderzustände reproduziert und getestet werden.
+
+<p align="center">
+   <img width="1000" src="https://github.com/user-attachments/assets/4031c4ca-42db-444f-8069-e4a5d3ee3e19" />
+</p>
 
 ### Möglichkeiten
 Die Simulation im debug_ui_manual.html ermöglicht es, typische Fehlerfälle gezielt auszulösen und Szenenübergänge präzise zu testen, da vorherige Szene, gültige Trigger und aktueller Zustand direkt sichtbar sind. Gleichzeitig lässt sich der gesamte Ablauf ohne Kamera, Person oder Unreal‑Animationen durchspielen. Damit die Simulation vollständig isoliert bleibt, deaktiviert das Manual‑Debug‑UI bestimmte WebSocket‑Broadcasts, sodass keine Live‑Daten mehr einfließen und reale Sensor‑Events den Test nicht beeinflussen.
