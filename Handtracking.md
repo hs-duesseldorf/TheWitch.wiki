@@ -784,7 +784,7 @@ Das Handtracking ist Teil des ImageProcessing Services. Es liefert HandEvents an
 
 
 
-### Handtracking: Datenfluss im System
+### 2.1 Handtracking: Datenfluss im System
 
 Vom Kamerabild bis zum HandEvent für die AI-State-Machine
 
@@ -1678,9 +1678,34 @@ Die Verarbeitung ist auf eine Hand ausgelegt. Wenn mehrere Hände sichtbar sind,
 
 Nach der MediaPipe-Erkennung prüft das System, ob die Hand wirklich für den Scan geeignet ist. Erst wenn alle Checks bestanden sind, wird `hand_detected` erzeugt.
 
-<p align="center">
-<img width="650" height="450" alt="image" src="https://github.com/user-attachments/assets/df52b884-8076-4e85-87d4-a936d0704b3a" />
-</p>
+
+
+### 8.1. Qualitätschecks vor `hand_detected`
+
+Ein positives Event wird nur gesendet, wenn alle Validierungen bestanden sind.
+
+```mermaid
+flowchart TB
+    A[1. Hand sichtbar?] -->|Ja| B[2. Hand vollständig im Bild?]
+    A -->|Nein| A1[hand_absent]
+
+    B -->|Ja| C[3. Handfläche sichtbar?]
+    B -->|Nein| B1[hand_not_fully_in_view]
+
+    C -->|Ja| D[4. Hand frontal genug?]
+    C -->|Nein| C1[hand_wrong_side]
+
+    D -->|Ja| E[5. Palm-ROI erzeugbar?]
+    D -->|Nein| D1[hand_tilted]
+
+    E -->|Ja| F[6. Features berechenbar?]
+    E -->|Nein| E1[kein gültiger Scan]
+
+    F -->|Ja| G[Alle Checks bestanden]
+    F -->|Nein| F1[Scan wird nicht bestätigt]
+
+    G --> H[hand_detected + lengths + vector]
+```
 
 
 | Check | Funktion / Logik | Negativer Trigger |
@@ -1730,9 +1755,20 @@ Wenn die Hand gültig ist, werden in `vision.extract_geometry_features()` geomet
 
 Für die Bildanalyse wird nicht das gesamte Kamerabild verwendet. Stattdessen wird ein Bereich der Handfläche ausgeschnitten. Dieser Bereich heißt ROI, also **Region of Interest**.
 
-<p align="center">
-<img width="650" height="450" alt="image" src="https://github.com/user-attachments/assets/4bd7d223-9b24-4ece-b773-f033b6e89540" />
-</p>
+
+
+### 10.1 Palm-ROI Pipeline
+
+Aus der Handfläche wird ein normalisiertes 256 × 256 Bild für das CNN erzeugt.
+
+```mermaid
+flowchart TB
+    A[2D-Landmarks] --> B[Palm-Ausrichtung schätzen]
+    B --> C[Viereck um Handfläche]
+    C --> D[Perspective Transform]
+    D --> E[ROI 256 × 256]
+    E --> F[Preprocessing:<br/>Graustufen, Licht, Kontrast]
+```
 
 ```python
 ROI_SIZE = 256
@@ -1839,9 +1875,18 @@ palm_aspect_ratio = palm_width / palm_height
 finger_length_ratio = average_finger_length / palm_height
 ```
 
-<p align="center">
-<img width="650" height="450" alt="image" src="https://github.com/user-attachments/assets/1eb497ae-46b8-4465-9fa2-dbd42eace16e" />
-</p>
+### 16.1 Anbindung an die AI-Handanalyse
+
+```mermaid
+flowchart TB
+    A[HandEvent.lengths] --> B[Feature Ratios:<br/>palm_aspect_ratio<br/>finger_length_ratio]
+    B --> C[Element-Scores:<br/>Holz, Feuer, Erde,<br/>Metall, Wasser]
+    C --> D[Analyse-Ergebnis:<br/>dominant, weak,<br/>confidence]
+    D --> E[LLM Prompt]
+    E --> F[Deutsche<br/>Wahrsagerinnen-Antwort]
+```
+
+
 
 Aus diesen Features werden Element-Scores für Holz, Feuer, Erde, Metall und Wasser berechnet. Danach bestimmt die AI unter anderem das dominante Element, das zweitstärkste Element, das schwächste Element, eine Confidence und ob die Hand ein Grenzfall ist.
 
