@@ -1896,6 +1896,12 @@ Diese Ergebnisse werden in einen Prompt eingebaut, aus dem der LLM-Service eine 
 
 ## 17. Zusammenfassung
 
+<p align="center">
+<img width="250" height="270" alt="Bildschirmfoto 2026-07-06 um 19 43 03" src="https://github.com/user-attachments/assets/fb2d955f-12cd-45ad-99e7-d197d73391cb" />
+</p>
+
+##### Abbildung: Visualisierung der Handerkennung mit MediaPipe. Die gelben Punkte markieren die erkannten Hand-Landmarks, also wichtige Positionen wie Fingergelenke, Fingerspitzen und Handflächenpunkte. Die grünen Linien verbinden diese Punkte und zeigen die berechnete Handstruktur. Das blaue Rechteck markiert die Palm-ROI, also den relevanten Bereich der Handfläche, der für die weitere Verarbeitung und Analyse ausgeschnitten wird.
+
 | Bereich | Aufgabe |
 |---|---|
 | Kamera und MediaPipe | Erkennt Hand-Landmarks in Echtzeit. |
