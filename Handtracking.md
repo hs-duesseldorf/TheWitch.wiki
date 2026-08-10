@@ -1,7 +1,7 @@
 ## 1. Zweck des Handtrackings
-Das Handtracking erkennt ueber eine Kamera, ob eine Hand sichtbar ist, ob sie korrekt positioniert ist und ob die Handflaeche fuer den Handscan geeignet ist. Es ist damit nicht nur eine einfache Handerkennung, sondern ein Qualitaetsfilter und Feature-Extractor fuer die Installation.
+Das Handtracking erkennt über eine Kamera, ob eine Hand sichtbar ist, ob sie korrekt positioniert ist und ob die Handfläche für den Handscan geeignet ist. Es ist damit nicht nur eine einfache Handerkennung, sondern ein Qualitätsfilter und Feature-Extractor für die Installation.
 
-Der Service prueft mehrere Bedingungen, bevor verwertbare Daten an den AI-Service gesendet werden. Nur wenn die Hand vollstaendig sichtbar, korrekt ausgerichtet und mit sichtbarer Handflaeche im Kamerabild liegt, wird ein positives hand_detected Event erzeugt.
+Der Service prüft mehrere Bedingungen, bevor verwertbare Daten an den AI-Service gesendet werden. Nur wenn die Hand vollständig sichtbar, korrekt ausgerichtet und mit sichtbarer Handfläche im Kamerabild liegt, wird ein positives hand_detected Event erzeugt.
 
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
@@ -761,14 +761,14 @@ table.MsoTableGrid
 <div align=center>
 
 
-Pruefung | Zweck
+Prüfung | Zweck
 -- | --
-Hand sichtbar? | Erkennt,   ob ueberhaupt eine Hand im Kamerabild vorhanden ist.
-Hand   vollstaendig im Bild? | Verhindert   unvollstaendige oder abgeschnittene Handdaten.
-Handflaeche   sichtbar? | Stellt   sicher, dass nicht der Handruecken gescannt wird.
+Hand sichtbar? | Erkennt,   ob überhaupt eine Hand im Kamerabild vorhanden ist.
+Hand   vollständig im Bild? | Verhindert   unvollständige oder abgeschnittene Handdaten.
+Handfläche   sichtbar? | Stellt   sicher, dass nicht der Handrücken gescannt wird.
 Hand frontal   genug? | Reduziert   Verzerrungen durch starke Neigung oder Drehung.
-Palm-ROI   erzeugbar? | Erzeugt   einen stabilen Ausschnitt der Handflaeche fuer Bildanalyse.
-Features   berechenbar? | Liefert   Geometrie- und Embedding-Daten fuer die AI.
+Palm-ROI   erzeugbar? | Erzeugt   einen stabilen Ausschnitt der Handfläche für Bildanalyse.
+Features   berechenbar? | Liefert   Geometrie- und Embedding-Daten für die AI.
 
 
 
@@ -780,14 +780,14 @@ Features   berechenbar? | Liefert   Geometrie- und Embedding-Daten fuer die AI.
 </html>
 
 ## 2. Rolle im Gesamtsystem
-Das Handtracking ist Teil des ImageProcessing Services. Es liefert HandEvents an den AI-Service. Die AI-State-Machine nutzt diese Events, um den Handscan zu starten, zu bestaetigen, abzubrechen oder dem Besucher Korrekturhinweise zu geben.
+Das Handtracking ist Teil des ImageProcessing Services. Es liefert HandEvents an den AI-Service. Die AI-State-Machine nutzt diese Events, um den Handscan zu starten, zu bestätigen, abzubrechen oder dem Besucher Korrekturhinweise zu geben.
 
 <p align="center">
 <img width="650" height="400" alt="image" src="https://github.com/user-attachments/assets/883328bd-309b-45db-8214-9b1cf117b27d" />`
 </p>
 
 ## 3. Wichtige Dateien
-Die Handtracking-Funktionalitaet ist in mehrere Dateien aufgeteilt. Dadurch bleiben Kamera-Zugriff, Vision-Logik, Modellverwaltung, Preprocessing und AI-Auswertung sauber getrennt.
+Die Handtracking-Funktionalität ist in mehrere Dateien aufgeteilt. Dadurch bleiben Kamera-Zugriff, Vision-Logik, Modellverwaltung, Preprocessing und AI-Auswertung sauber getrennt.
 
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
@@ -1550,11 +1550,11 @@ Datei | Aufgabe
 -- | --
 ImageProcessing/hand_tracker.py | Hauptklasse   fuer Kamera, MediaPipe-Erkennung, Checks, ROI, Embedding und Event-Ausgabe.
 ImageProcessing/palm_processing/vision.py | Geometrie,   Landmark-Checks, Palm-ROI-Berechnung und Debug-Overlays.
-ImageProcessing/palm_processing/models.py | Laedt   MediaPipe HandLandmarker und TextureCNN fuer Palm-Embeddings.
-ImageProcessing/palm_processing/preprocessing.py | Bereitet   die Palm-ROI fuer das CNN vor.
+ImageProcessing/palm_processing/models.py | Lädt   MediaPipe HandLandmarker und TextureCNN für Palm-Embeddings.
+ImageProcessing/palm_processing/preprocessing.py | Bereitet   die Palm-ROI für das CNN vor.
 ImageProcessing/palm_processing/embedding.py | Definiert   das ResNet18-Embedding-Netz und das Checkpoint-Format.
 shared/events.py | Definiert   HandEvent und HandTrigger.
-ArtificialIntelligence/analysis/hand_analyzer.py | Verarbeitet   Handmerkmale fuer die spaetere AI-Deutung.
+ArtificialIntelligence/analysis/hand_analyzer.py | Verarbeitet   Handmerkmale für die spätere AI-Deutung.
 
 
 
