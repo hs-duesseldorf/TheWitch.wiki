@@ -782,9 +782,24 @@ Features   berechenbar? | Liefert   Geometrie- und Embedding-Daten für die AI.
 ## 2. Rolle im Gesamtsystem
 Das Handtracking ist Teil des ImageProcessing Services. Es liefert HandEvents an den AI-Service. Die AI-State-Machine nutzt diese Events, um den Handscan zu starten, zu bestätigen, abzubrechen oder dem Besucher Korrekturhinweise zu geben.
 
-<p align="center">
-<img width="650" height="400" alt="image" src="https://github.com/user-attachments/assets/883328bd-309b-45db-8214-9b1cf117b27d" />`
-</p>
+
+
+### Handtracking: Datenfluss im System
+
+Vom Kamerabild bis zum HandEvent für die AI-State-Machine
+
+```mermaid
+flowchart TB
+    A[Kamera-Frame] --> B[Frame Normalisierung]
+    B --> C[MediaPipe HandLandmarker]
+    C --> D[Landmarks]
+    D --> E[Landmark-Checks]
+    E --> F[Palm-ROI]
+    F --> G[Preprocessing]
+    G --> H[Geometrie + Embedding]
+    H --> I[HandEvent]
+    I --> J[AI-Service / State-Machine]
+```
 
 ## 3. Wichtige Dateien
 Die Handtracking-Funktionalität ist in mehrere Dateien aufgeteilt. Dadurch bleiben Kamera-Zugriff, Vision-Logik, Modellverwaltung, Preprocessing und AI-Auswertung sauber getrennt.
