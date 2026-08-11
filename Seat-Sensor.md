@@ -1,7 +1,15 @@
+ 
 # Seat Sensor Documentation 
+
 
 Kurzüberblick 
 Diese Dokumentation beschreibt den Seat-Sensor-Teil des Image-Processing Services. Sie erklärt die echte LD2410S-Implementierung in seat_sensor.py, den Anschluss über UART-USB am Jetson und die softwarebasierte Test-Implementierung in seat_sensor_override.py.
+
+<p align="center">
+<img width="200" height="200" alt="SensorFinal" src="https://github.com/user-attachments/assets/d5a17588-3c2b-45e2-bf21-25e481857985" />
+  <br>
+  <em>LD2410S 24GHz mmWave Präsenzsensor </em>
+</p>
 
 ## 1.Zweck
 
@@ -3921,6 +3929,19 @@ UART ist die Kommunikationsschnittstelle des Sensors. Der Jetson kann über USB-
 
 <img width="650" height="400" alt="image" src="https://github.com/user-attachments/assets/27ba7fef-3915-4f34-9ad4-1b64d71c10e7" />
 </div>
+<br>
+
+<p align="center">
+
+<img width="250" height="250" alt="20260630_162055 jpg" src="https://github.com/user-attachments/assets/dd570dea-54d7-4689-ac32-51b5a0b27c65" />
+
+<img width="250" height="250" alt="20260630_162140 jpg" src="https://github.com/user-attachments/assets/4b046a8d-4e9e-4603-b08b-956b206571d5" />
+
+<img width="250" height="250" alt="JetsonINS" src="https://github.com/user-attachments/assets/e2e76cb6-29a8-442e-8ff1-e79a3c712cc1" />
+
+</p>
+
+
 
 
 
