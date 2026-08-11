@@ -2355,9 +2355,19 @@ Welche Implementierung verwendet wird, entscheidet ImageProcessing/runtime.py ü
 
 ``WITCH_SEAT_SENSOR_OVERRIDE=false`` # Echten LD2410S-Sensor verwenden
 
-<p align="center">
-<img width="600" height="300" alt="image" src="https://github.com/user-attachments/assets/436b7e9b-519e-4561-b36f-e6e22439dcf0" />
-</p>
+
+# Runtime-Auswahl der Sensorimplementierung
+
+```mermaid
+flowchart TB
+    A[Umgebungsvariable<br/>WITCH_SEAT_SENSOR_OVERRIDE prüfen] --> B{Ist Override aktiviert?}
+
+    B -->|true| C[SeatSensorOverride<br/>Testmodus ohne Hardware]
+    B -->|false| D[LD2410S SeatSensor<br/>echter Sensor über UART-USB]
+
+    C --> E[PersonEvent<br/>an AI-Service senden]
+    D --> E
+```
 
 ## 4. Konfiguration des echten Sensors
 
@@ -3912,6 +3922,8 @@ UART ist die Kommunikationsschnittstelle des Sensors. Der Jetson kann über USB-
 <img width="650" height="400" alt="image" src="https://github.com/user-attachments/assets/27ba7fef-3915-4f34-9ad4-1b64d71c10e7" />
 </div>
 
+
+
 Der wichtigste Punkt beim Anschluss ist, dass TX und RX gekreuzt werden. TX bedeutet Transmit, also Senden. RX bedeutet Receive, also Empfangen. Die sendende Leitung einer Seite muss immer auf die empfangende Leitung der anderen Seite gehen.
 
 
@@ -4720,11 +4732,34 @@ Nach dem Anschließen erscheint der UART-USB-Adapter im Linux-System als Serial-
 
 Der echte Sensor und der Override erzeugen am Ende dieselben PersonEvents. Der Unterschied liegt darin, woher die Eingangsdaten kommen: echte Serial-Bytes beim LD2410S oder vergangene Zeit beim Override.
 
-<img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/e62d1fad-80d6-413d-afdc-dcc76d51c834" />
+# Datenfluss des echten Sensors
 
+```mermaid
+flowchart TB
+    A[LD2410S Serial-Bytes]
+    B[LD2410SSerialSensor]
+    C[PresenceReading]
+    D[SeatSensor Distanz-Zuordnung]
+    E[PersonZone]
+    F[PersonEvent]
+    G[ImageProcessing Runtime /<br/>WebSocket zur AI]
 
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+```
 
-<img width="600" height="500" alt="image" src="https://github.com/user-attachments/assets/43b4b7ab-fd6e-4ef4-8577-35eeea9ffc61" />
+# Datenfluss des Overrides
+
+```mermaid
+flowchart TB
+    A[Vergangene Zeit] --> B[SeatSensorOverride]
+    B --> C[PersonEvent]
+    C --> D[ImageProcessing Runtime /<br/>WebSocket zur AI]
+```
 
 ## 7. LD2410S Parsing
 
