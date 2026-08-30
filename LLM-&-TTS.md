@@ -51,8 +51,6 @@ Die wichtigsten Komponenten befinden sich in folgenden Dateien:
 
 # LLM
 
-## Verwendetes Modell
-
 Das verwendete LLM wird über die `.env` Datei festgelegt:
 
 ```env
@@ -65,13 +63,9 @@ Der `LLMClient` erhält das konfigurierte Modell und verwendet es für die Gener
 
 ---
 
-# Prompt-Erstellung
+**Prompt-Erstellung**
 
-Die Erstellung des Prompts erfolgt in:
-
-```text
-scene_prompt_builder.py
-```
+Die Erstellung des Prompts erfolgt in `scene_prompt_builder.py`.
 
 Das LLM erhält einen **System Prompt** und einen **Scene Prompt**.
 
@@ -89,7 +83,7 @@ Der Scene Prompt ergänzt den System Prompt um die Informationen der aktuell akt
 
 ---
 
-# Basissätze aus `package.json`
+**Basissätze aus `package.json`**
 
 Die inhaltliche Grundlage der Aussagen befindet sich in der `package.json`.
 
@@ -106,7 +100,7 @@ Die Basissätze werden beim Aufbau des Scene Prompts aus der jeweiligen Szene ge
 
 ---
 
-# Shuffle Bag System
+**Shuffle Bag System**
 
 Damit sich die Aussagen bei wiederholten Durchläufen nicht immer gleich anhören, wird für die Auswahl der Basissätze ein **Shuffle-Bag-System** verwendet.
 
@@ -121,7 +115,7 @@ Der Shuffle Bag ist insbesondere dafür gedacht, dass das Erlebnis nicht bei jed
 
 ---
 
-## Separate Shuffle Bags pro Szene
+**Separate Shuffle Bags pro Szene**
 
 Jede Szene besitzt ihren eigenen Shuffle Bag. Die Auswahl eines Basissatzes in einer Szene beeinflusst daher nicht die Auswahl in einer anderen Szene.
 Dadurch können beispielsweise folgende Szenen unabhängig voneinander verwaltet werden:
@@ -135,14 +129,14 @@ Die Anzahl der Basissätze muss zwischen den Szenen **nicht identisch** sein. De
 
 ---
 
-## Handanalyse und Vorhersage
+**Handanalyse und Vorhersage**
 
 Der Shuffle Bag wird für die normalen Szenen verwendet. Die Handanalyse bzw. Vorhersage ist davon ausgenommen und verwendet nicht den normalen Shuffle-Bag-Mechanismus sondern besitzt pro möglicher Vorhersage aktuell nur eine Option.
 Mehr Informationen zur Analyse selbst befindet sich auf der entsprechenden [Wiki-Seite](https://github.com/hs-duesseldorf/TheWitch/wiki/Hand-Analyse).
 
 ---
 
-# Beispiele für das LLM
+**Beispiele für das LLM**
 
 Zusätzlich zum aktuell ausgewählten Basissatz können weitere Basissätze derselben Szene als Beispiele in den Prompt aufgenommen werden.
 Der aktuell ausgewählte Basissatz wird dabei nicht gleichzeitig als Beispiel verwendet. Diese Beispiele dienen als stilistische Orientierung für das LLM.
@@ -159,7 +153,7 @@ Die Beispiele dienen dabei nicht dazu, neue Inhalte vorzugeben. Der aktuelle Bas
 
 ---
 
-# Szenenspezifische Regeln
+**Szenenspezifische Regeln**
 
 Neben den allgemeinen Regeln des System Prompts können einzelne Szenen zusätzliche Regeln besitzen.
 Diese Regeln werden in `scene_prompt_builder.py` definiert und beim Erstellen des Scene Prompts ergänzt.
@@ -176,7 +170,7 @@ Jegliche Szenenspezifische Regeln existieren als Resultat vom vielen Testen. Dem
 
 ---
 
-# `LLMClient`
+**LLM Client**
 
 Der `LLMClient` stellt die Verbindung zwischen der Anwendung und Ollama her, dies geschieht innerhalb von `llm_client.py`.
 
@@ -190,7 +184,7 @@ Es stehen mehrere Möglichkeiten zur LLM-Generierung zur Verfügung:
 
 ---
 
-# LLM Generation Parameter
+**LLM Generation Parameter**
 
 Für die LLM-Anfragen werden unter anderem folgende Parameter verwendet:
 
@@ -210,7 +204,7 @@ festgelegt.
 
 ---
 
-# Thinking des LLM
+**Thinking des LLM**
 
 Das LLM wird angefragt mit:
 ```text
@@ -222,7 +216,7 @@ Dadurch wird verhindert, dass interne Überlegungen des Modells an die TTS-Pipel
 
 ---
 
-# Fehlerbehandlung des LLM
+**Fehlerbehandlung des LLM**
 
 Fehlgeschlagene LLM-Anfragen werden automatisch erneut versucht. Der `LLMClient` verwendet dafür bis zu **5 Versuche**.
 
@@ -232,7 +226,7 @@ Dadurch können beispielsweise temporäre Verbindungsprobleme oder kurzfristige 
 
 # Speech Pipeline
 
-## `speech_pipeline.py`
+**`speech_pipeline.py`**
 
 Die `SpeechPipeline` verbindet die verschiedenen Sprachkomponenten miteinander.
 
@@ -252,7 +246,7 @@ Mögliche Zustände der Pipeline sind unter anderem:
 
 ---
 
-# Textgenerierung
+**Textgenerierung**
 
 Die Pipeline startet zunächst die LLM-Generierung.
 
@@ -264,7 +258,7 @@ Eine leere Antwort des LLM wird als Fehler behandelt.
 
 ---
 
-# Textnormalisierung
+**Textnormalisierung**
 
 Bevor der Text an das TTS-System weitergegeben wird, kann er über:
 ```python
@@ -294,7 +288,7 @@ Die Normalisierung sorgt dafür, dass der Text besser für die anschließende Sp
 
 # TTS
 
-## Verwendetes Base Model
+**Verwendetes Base Model**
 
 Das TTS Base Model wird ebenfalls über die `.env` Datei festgelegt:
 ```env
@@ -305,7 +299,7 @@ Das TTS-Modell läuft auf dem Server und wird für die eigentliche Sprachsynthes
 
 ---
 
-# Voice Cloning
+**Voice Cloning**
 
 Das TTS-System kann eine vorhandene Beispiel-Audiodatei als Grundlage für Voice Cloning verwenden.
 Diese Referenz-Audiodatei wird gespeichert unter `ArtificialIntelligence\servers\tts\custom_voices\voice_anchor.wav`.
@@ -322,7 +316,7 @@ Die Variable beschreibt somit den tatsächlichen gesprochenen Inhalt der Referen
 
 ---
 
-# Voice Design als Alternative zu Voice Cloning
+**Voice Design als Alternative zu Voice Cloning**
 
 Falls keine Beispiel-Audiodatei für das TTS Base Model vorhanden ist, kann stattdessen über das **VoiceDesign-Modell** eine Stimme erzeugt werden.
 
@@ -349,7 +343,7 @@ Das VoiceDesign-Modell erzeugt daraus eine Referenzaufnahme, die anschließend a
 
 ---
 
-# Voice Reference
+**Voice Reference**
 
 Die vom VoiceDesign-Prozess erzeugte Audiodatei wird überprüft.
 
@@ -373,7 +367,7 @@ ausgeführt werden.
 
 ---
 
-# TTS Generation Parameter
+**TTS Generation Parameter**
 
 Die TTS-Generierung besitzt eigene Parameter in der `.env` welche zu stabileren Ergebnissen führen.
 
@@ -391,9 +385,10 @@ WITCH_TTS_REPETITION_PENALTY=1.05
 
 Die Repetition Penalty reduziert wiederholende Sequenzen während der Generierung.
 Diese ist etwas erhöht um einen unendlichen Loop zu verhindern.
-Der `TTSClient` berücksichtigt die konfigurierte maximale Audiodauer während des Streamings.
 
-# `TTSClient`
+---
+
+**TTS Client**
 
 Die Datei `tts_client.py` übernimmt die Kommunikation mit dem TTS-Server.
 
@@ -415,7 +410,7 @@ Ein `AudioFrame` enthält unter anderem:
 
 ---
 
-# TTS Audio Streaming
+**TTS Audio Streaming**
 
 Das TTS-System liefert das Audio gestreamt zurück.
 Die Standardgröße eines Audio-Chunks beträgt:
@@ -429,9 +424,7 @@ Stattdessen können bereits erzeugte Audio-Chunks an den `AudioPlayer` weitergeg
 
 ---
 
-# AudioPlayer
-
-## `audio_player.py`
+**AudioPlayer**
 
 Der `AudioPlayer` übernimmt die Verarbeitung und Ausgabe des vom TTS erzeugten Audios. Zu dessen Aufgaben gehören:
 * Audio-Konvertierung
@@ -449,7 +442,7 @@ Der `AudioPlayer` übernimmt die Verarbeitung und Ausgabe des vom TTS erzeugten 
 
 ---
 
-# Audioformat
+**Audioformat**
 
 Das TTS-System arbeitet mit Audio mit:
 * 24.000 Hz
@@ -468,7 +461,7 @@ Mono-Audio wird anschließend auf zwei Kanäle dupliziert.
 
 ---
 
-# Prebuffering
+**Prebuffering**
 
 Der `AudioPlayer` kann zunächst eine bestimmte Menge an Audio puffern, bevor die Wiedergabe gestartet wird.
 Dadurch wird verhindert, dass die Wiedergabe sofort beginnt und anschließend aufgrund fehlender neuer TTS-Daten unterbrochen wird.
@@ -493,7 +486,7 @@ Das Virtual Cable wird insbesondere dafür verwendet, das erzeugte Sprachsignal 
 
 ---
 
-# Speaker Delay und Lip-Sync
+## Speaker Delay und Lip-Sync
 
 Für die Synchronisation zwischen der Audioausgabe und dem Lip-Syncing in Unreal kann ein Delay eingestellt werden.
 Der entsprechende `.env` Parameter lautet:
@@ -506,7 +499,7 @@ Der Parameter sollte daher angepasst werden, wenn Audio und Lip-Sync sichtbar ni
 
 ---
 
-# Audioausgabegeräte
+## Audioausgabegeräte
 
 Der `AudioPlayer` erkennt verfügbare Audioausgabegeräte automatisch.
 Das konfigurierte Virtual Cable wird anhand von:
@@ -521,7 +514,7 @@ Auf anderen Plattformen wird bei der Suche nach einem Virtual Cable zusätzlich 
 
 ---
 
-# Audio Queues
+**Audio Queues**
 
 Das TTS-Audio wird über Queues an die eigentliche Audioausgabe weitergegeben.
 Der `AudioPlayer` verarbeitet die Audio-Chunks kontinuierlich und gibt sie über den Audio Callback an das jeweilige Audioausgabegerät weiter.
@@ -530,7 +523,7 @@ Durch diese Architektur kann der TTS-Stream bereits abgespielt werden, während 
 
 ---
 
-# Audio Underruns
+**Audio Underruns**
 
 Wenn der Audio Callback keine neuen Daten erhält, obwohl die Wiedergabe noch nicht abgeschlossen ist, wird ein **Audio Underrun** erkannt.
 In diesem Fall wird der verfügbare Output-Buffer mit Stille aufgefüllt. Die Underruns werden gezählt und regelmäßig geloggt.
@@ -539,7 +532,7 @@ Viele Underruns können auf Probleme bei der Audio-Generierung, beim Streaming o
 
 ---
 
-# Playback Generations
+**Playback Generations**
 
 Der `AudioPlayer` verwendet sogenannte **Playback Generations**. Jede neue Wiedergabe erhält eine eigene Generation.
 
@@ -549,7 +542,7 @@ Dadurch wird verhindert, dass beispielsweise Audio einer vorherigen Szene noch a
 
 ---
 
-# Wiedergabe beenden
+**Wiedergabe beenden**
 
 Wenn der TTS-Stream keine weiteren Audio-Chunks mehr liefert, ruft die `SpeechPipeline`die Methode `player.finish()` auf.
 Dadurch wird dem `AudioPlayer` signalisiert, dass keine weiteren Audio-Daten erwartet werden.
@@ -560,7 +553,7 @@ Anschließend wartet `await player.wait_for_playback()` bis die Wiedergabe volls
 
 ---
 
-# Wiedergabe abbrechen
+**Wiedergabe abbrechen**
 
 Eine laufende Wiedergabe kann über die Methode `stop_player()` abgebrochen werden.
 
@@ -574,7 +567,7 @@ Dadurch kann anschließend eine neue Wiedergabe sauber gestartet werden.
 
 ---
 
-# Fehlerbehandlung der Speech Pipeline
+**Fehlerbehandlung der Speech Pipeline**
 
 Die `SpeechPipeline` besitzt zusätzlich zum Retry-System des `LLMClient` eine eigene Fehlerbehandlung.
 Die Wartezeit zwischen erneuten Versuchen liegt bei 2 Sekunden und wird nach Fehlern schrittweise erhöht. Die maximale Wartezeit beträgt 60 Sekunden.
@@ -659,7 +652,7 @@ WITCH_SPEAKER_DELAY_SECONDS=0.225
 
 # Hinweise zur Verwendung
 
-## Änderung der Basissätze
+**Änderung der Basissätze**
 
 Wenn neue Aussagen für eine Szene benötigt werden, sollten diese in der entsprechenden Szene der `package.json` ergänzt werden.
 
@@ -676,7 +669,7 @@ Es ist daher nicht notwendig, für jede Szene dieselbe Anzahl an Basissätzen zu
 
 ---
 
-## Voice Cloning
+**Voice Cloning**
 
 Wenn eine Voice-Reference-Audiodatei verwendet wird, muss besonders auf `WITCH_TTS_ANCHOR_TEXT` geachtet werden.
 Der Text muss exakt dem entsprechen, was in der Audiodatei gesprochen wird.
@@ -697,7 +690,7 @@ Schon kleine Änderungen am gesprochenen Inhalt können dazu führen, dass die R
 
 ---
 
-## Keine Voice-Reference vorhanden
+**Keine Voice-Reference vorhanden**
 
 Wenn keine geeignete Voice-Reference vorhanden ist, kann über das VoiceDesign-Modell eine Stimme erzeugt werden.
 
@@ -720,7 +713,7 @@ das entsprechende TTS-Setup erstellt werden.
 
 ---
 
-## Lip-Sync anpassen
+**Lip-Sync anpassen**
 
 Wenn die Lippenbewegungen in Unreal nicht synchron zur tatsächlichen Sprachausgabe wirken, sollte zunächst:
 
@@ -741,7 +734,7 @@ Das Delay sollte deshalb praktisch anhand der tatsächlichen Synchronisation zwi
 
 ---
 
-## Virtual Cable
+**Virtual Cable**
 
 Wenn Unreal kein Audiosignal für das Lip-Syncing erhält, sollte zunächst überprüft werden, ob:
 
@@ -760,7 +753,7 @@ Der Name muss mit dem vom Betriebssystem erkannten Virtual-Cable-Gerät überein
 
 ---
 
-## TTS-Variabilität
+**TTS-Variabilität**
 
 Die TTS-Parameter:
 
