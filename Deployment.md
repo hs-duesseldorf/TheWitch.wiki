@@ -1,5 +1,3 @@
-# Deployment
-
 Das System nutzt drei Rollen.
 Jede Rolle kann auf einem eigenen Rechner laufen.
 
