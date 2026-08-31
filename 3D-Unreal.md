@@ -1,5 +1,3 @@
-# 3D / Unreal
-
 Unreal zeigt die Hexe, Animationen und Übergänge.
 Die AI Runtime steuert den Ablauf.
 Unreal verarbeitet die Befehle der Runtime.
