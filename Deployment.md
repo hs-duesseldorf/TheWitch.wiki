@@ -92,7 +92,13 @@ Siehe [3D / Unreal](3D-Unreal).
 4. Starte Unreal.
 5. Prüfe Debug UI und WebSocket-Verbindungen.
 
-Auf dem KI-Server nutze eine `tmux`-Session.
+### KI-Server
+
+Verbinde den Docker-Kontext mit dem KI-Server, wechsle in den Container und aktualisiere das Repository. Die Schritte zeigt das Video.
+
+https://github.com/user-attachments/assets/77e4b823-9775-4515-9649-fa6850054199
+
+Nutze auf dem KI-Server eine `tmux`-Session.
 So bleiben `llm` und `tts` nach dem Schließen des Terminals aktiv.
 
 ```bash
@@ -100,17 +106,37 @@ tmux new -s thewitch
 ./witch-compose llm tts
 ```
 
-Nutze auf dem AI-PC:
+### AI-PC
+
+Starte die AI Runtime auf dem Rechner, auf dem auch die Audioausgabe läuft.
 
 ```bash
 ./witch-compose ai
 ```
 
-Nutze auf dem Jetson:
+https://github.com/user-attachments/assets/b277a786-212d-4e6d-b133-884579390d6d
+
+### Jetson
+
+Verbinde dich per SSH mit dem Jetson und starte Image Processing.
 
 ```bash
 ./witch-compose ip
 ```
+
+https://github.com/user-attachments/assets/a1d8da24-1ae9-438d-9fed-14f750e6caad
+
+### Unreal
+
+Öffne das Unreal-Projekt erst, nachdem die AI Runtime erreichbar ist.
+
+https://github.com/user-attachments/assets/e2b39b63-be24-4b7d-81e6-e1991fedb434
+
+Wähle das Live-Link-Preset für die Lippen-Synchronisation. Falls noch kein Preset existiert, erstelle es zuerst.
+
+https://github.com/user-attachments/assets/48636cb1-bdf0-40c6-99c1-0c4e3ae91429
+
+https://github.com/user-attachments/assets/b0b1b237-d085-46c4-be0e-6423b5bf0962
 
 Siehe [Witch Compose](Witch-Compose) für alle Start- und Stoppbefehle.
 
