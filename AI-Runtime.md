@@ -1,5 +1,3 @@
-# AI Runtime
-
 Die Runtime steuert den Ablauf der Installation.
 Sie verbindet Image Processing, State Machine, LLM, TTS, Unreal und Debug UI.
 
