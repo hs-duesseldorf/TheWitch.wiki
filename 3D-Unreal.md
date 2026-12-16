@@ -174,4 +174,4 @@ Das Level braucht dafür keinen Sequence-Actor.
 
 ## Plattform
 
-Das Projekt nutzt Unreal Engine 5.7.
+Das Projekt nutzt Unreal Engine 5.8.
